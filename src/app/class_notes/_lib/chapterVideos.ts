@@ -19,11 +19,20 @@ const UNIT_2_VIDEO: ChapterVideo = {
   duration: '7:58',
 };
 
+const UNIT_3_VIDEO: ChapterVideo = {
+  youtubeId: 'ogYbMniQh34',
+  url: 'https://youtu.be/ogYbMniQh34',
+  title: 'Class 9 English Unit 3: Education and Careers - Chasing Dreams',
+  duration: '9:46',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-2-notes': UNIT_2_VIDEO,
   'class-ix-english-class-ix-english-unit-2-solved-textbook-exercises': UNIT_2_VIDEO,
+  'class-ix-english-class-ix-english-unit-3-notes': UNIT_3_VIDEO,
+  'class-ix-english-class-ix-english-unit-3-solved-textbook-exercises': UNIT_3_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
