@@ -26,6 +26,13 @@ const UNIT_3_VIDEO: ChapterVideo = {
   duration: '9:46',
 };
 
+const UNIT_4_VIDEO: ChapterVideo = {
+  youtubeId: '9Q1rK2Z7o_I',
+  url: 'https://youtu.be/9Q1rK2Z7o_I',
+  title: 'Class 9 English Unit 4: Pakistan and National Pride - The Great Visionaries',
+  duration: '9:16',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -33,6 +40,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-2-solved-textbook-exercises': UNIT_2_VIDEO,
   'class-ix-english-class-ix-english-unit-3-notes': UNIT_3_VIDEO,
   'class-ix-english-class-ix-english-unit-3-solved-textbook-exercises': UNIT_3_VIDEO,
+  'class-ix-english-class-ix-english-unit-4-notes': UNIT_4_VIDEO,
+  'class-ix-english-class-ix-english-unit-4-solved-textbook-exercises': UNIT_4_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
