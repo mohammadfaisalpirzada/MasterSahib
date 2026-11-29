@@ -33,6 +33,13 @@ const UNIT_4_VIDEO: ChapterVideo = {
   duration: '9:16',
 };
 
+const UNIT_5_VIDEO: ChapterVideo = {
+  youtubeId: '2H_tL8yI6d4',
+  url: 'https://youtu.be/2H_tL8yI6d4',
+  title: 'Class 9 English Unit 5: Healthy Lifestyle - Health Problems Caused by Mosquitoes',
+  duration: '9:11',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -42,6 +49,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-3-solved-textbook-exercises': UNIT_3_VIDEO,
   'class-ix-english-class-ix-english-unit-4-notes': UNIT_4_VIDEO,
   'class-ix-english-class-ix-english-unit-4-solved-textbook-exercises': UNIT_4_VIDEO,
+  'class-ix-english-class-ix-english-unit-5-notes': UNIT_5_VIDEO,
+  'class-ix-english-class-ix-english-unit-5-solved-textbook-exercises': UNIT_5_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
