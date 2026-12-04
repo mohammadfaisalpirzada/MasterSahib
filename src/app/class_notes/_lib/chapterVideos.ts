@@ -40,6 +40,13 @@ const UNIT_5_VIDEO: ChapterVideo = {
   duration: '9:11',
 };
 
+const UNIT_6_VIDEO: ChapterVideo = {
+  youtubeId: 'EmZWpBVT5-Y',
+  url: 'https://youtu.be/EmZWpBVT5-Y',
+  title: 'Class 9 English Unit 6: Gender Equity - The Role of Women in Pakistan\'s Creation',
+  duration: '8:31',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -51,6 +58,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-4-solved-textbook-exercises': UNIT_4_VIDEO,
   'class-ix-english-class-ix-english-unit-5-notes': UNIT_5_VIDEO,
   'class-ix-english-class-ix-english-unit-5-solved-textbook-exercises': UNIT_5_VIDEO,
+  'class-ix-english-class-ix-english-unit-6-notes': UNIT_6_VIDEO,
+  'class-ix-english-class-ix-english-unit-6-solved-textbook-exercises': UNIT_6_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
