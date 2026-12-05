@@ -47,6 +47,13 @@ const UNIT_6_VIDEO: ChapterVideo = {
   duration: '8:31',
 };
 
+const UNIT_7_VIDEO: ChapterVideo = {
+  youtubeId: 'DmLeyaAX0pA',
+  url: 'https://youtu.be/DmLeyaAX0pA',
+  title: 'Class 9 English Unit 7: Life Skills - The Secret of Success',
+  duration: '10:29',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -60,6 +67,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-5-solved-textbook-exercises': UNIT_5_VIDEO,
   'class-ix-english-class-ix-english-unit-6-notes': UNIT_6_VIDEO,
   'class-ix-english-class-ix-english-unit-6-solved-textbook-exercises': UNIT_6_VIDEO,
+  'class-ix-english-class-ix-english-unit-7-notes': UNIT_7_VIDEO,
+  'class-ix-english-class-ix-english-unit-7-solved-textbook-exercises': UNIT_7_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
