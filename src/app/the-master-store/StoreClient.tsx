@@ -38,6 +38,7 @@ export type StoreItem = {
   downloadUrl: string;
   external: boolean;
   kind?: 'download' | 'webapp';
+  openInNewTab?: boolean;
   github?: { owner: string; repo: string; tag: string | null; asset: string };
 };
 
@@ -350,7 +351,12 @@ function StoreCard({ item, count, onAction }: { item: StoreItem; count: number; 
         </div>
 
         {isWebApp ? (
-          <Link href={item.downloadUrl} className={buttonClass} onClick={() => onAction(item.id)}>
+          <Link
+            href={item.downloadUrl}
+            {...(item.openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className={buttonClass}
+            onClick={() => onAction(item.id)}
+          >
             Open <LuArrowUpRight className="h-4 w-4" />
           </Link>
         ) : (

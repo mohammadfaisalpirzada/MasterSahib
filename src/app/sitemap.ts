@@ -80,6 +80,7 @@ const staticRoutes = [
   "/portfolio",
   "/resume-builder",
   "/the-master-store",
+  "/the-master-store/audio-converter",
   "/the-master-store/video-editor",
   "/courses/ai-for-all",
   "/padlet",

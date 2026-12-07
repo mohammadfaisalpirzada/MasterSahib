@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons';
 import {
-  LuAppWindow, LuBot, LuBookOpen, LuBrain, LuCalculator, LuCalendarDays, LuChartColumn,
+  LuAppWindow, LuAudioWaveform, LuBot, LuBookOpen, LuBrain, LuCalculator, LuCalendarDays, LuChartColumn,
   LuClipboardList, LuCode, LuCpu, LuDatabase, LuDownload, LuFileArchive, LuFileCode, LuFileSpreadsheet,
   LuFileText, LuFilm, LuFolder, LuGlobe, LuGraduationCap, LuImage, LuLanguages, LuLayers,
   LuListChecks, LuLock, LuMail, LuMessageSquare, LuMonitor, LuMusic, LuNotebookPen, LuPackage,
@@ -11,7 +11,7 @@ import {
 
 /** Icon names usable in a sidecar .txt ("Icon: Smartphone"). Unknown names fall back to Package. */
 export const STORE_ICONS: Record<string, IconType> = {
-  AppWindow: LuAppWindow, Bot: LuBot, BookOpen: LuBookOpen, Brain: LuBrain, Calculator: LuCalculator,
+  AppWindow: LuAppWindow, AudioWaveform: LuAudioWaveform, Bot: LuBot, BookOpen: LuBookOpen, Brain: LuBrain, Calculator: LuCalculator,
   Calendar: LuCalendarDays, Chart: LuChartColumn, ClipboardList: LuClipboardList, Code: LuCode, Cpu: LuCpu,
   Database: LuDatabase, Download: LuDownload, FileArchive: LuFileArchive, FileCode: LuFileCode, FileSpreadsheet: LuFileSpreadsheet,
   FileText: LuFileText, Film: LuFilm, Folder: LuFolder, Globe: LuGlobe, GraduationCap: LuGraduationCap,

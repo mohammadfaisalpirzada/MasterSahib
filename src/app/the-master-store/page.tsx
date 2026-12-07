@@ -37,6 +37,27 @@ export const viewport: Viewport = { themeColor: '#0A1128' };
 /** Web apps hosted on the site itself — always listed, independent of the Drive folder sync. */
 const pinnedApps: StoreItem[] = [
   {
+    id: 'tms-audio-converter',
+    fileName: '',
+    title: 'Audio Format Converter',
+    category: 'Utilities',
+    caption: 'Convert WhatsApp voice notes (OPUS, OGG, M4A) and any audio file to MP3, WAV, OGG, or AIFF — right in your browser.',
+    features: [
+      'Instant WhatsApp OPUS / OGG / M4A to MP3 conversion',
+      'Batch convert to MP3, WAV, OGG, or AIFF with audio preview',
+      '100% private — runs locally in your browser with no uploads',
+    ],
+    icon: 'AudioWaveform',
+    version: '1.0',
+    format: 'WEB APP',
+    sizeBytes: 0,
+    modified: '',
+    downloadUrl: '/the-master-store/audio-converter',
+    external: false,
+    kind: 'webapp',
+    openInNewTab: true,
+  },
+  {
     id: 'msve-video-editor',
     fileName: '',
     title: 'Video Editor - Master Sahib',

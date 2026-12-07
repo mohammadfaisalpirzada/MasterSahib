@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic';
 
 /** Only real store apps can be counted (stops junk rows being added to the sheet). */
 const KNOWN_IDS = new Set<string>([
+  'tms-audio-converter', // pinned web app in src/app/the-master-store/page.tsx
   'msve-video-editor', // pinned web app in src/app/the-master-store/page.tsx
   ...(storeData.items as Array<{ id: string }>).map((i) => i.id),
 ]);
