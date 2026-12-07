@@ -54,6 +54,13 @@ const UNIT_7_VIDEO: ChapterVideo = {
   duration: '10:29',
 };
 
+const UNIT_8_VIDEO: ChapterVideo = {
+  youtubeId: 'rRw5yPZo10k',
+  url: 'https://youtu.be/rRw5yPZo10k',
+  title: 'Class 9 English Unit 8: People and Places - Ghazi\'s Diary & Poems',
+  duration: '9:25',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -69,6 +76,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-6-solved-textbook-exercises': UNIT_6_VIDEO,
   'class-ix-english-class-ix-english-unit-7-notes': UNIT_7_VIDEO,
   'class-ix-english-class-ix-english-unit-7-solved-textbook-exercises': UNIT_7_VIDEO,
+  'class-ix-english-class-ix-english-unit-8-notes': UNIT_8_VIDEO,
+  'class-ix-english-class-ix-english-unit-8-solved-textbook-exercises': UNIT_8_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
