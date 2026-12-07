@@ -61,6 +61,13 @@ const UNIT_8_VIDEO: ChapterVideo = {
   duration: '9:25',
 };
 
+const CLASS_X_UNIT_1_VIDEO: ChapterVideo = {
+  youtubeId: '7M5VkWyk9BM',
+  url: 'https://youtu.be/7M5VkWyk9BM',
+  title: 'Class 10 English Unit 1: The Voice of God & The Wise Caliph',
+  duration: '7:19',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -78,6 +85,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-7-solved-textbook-exercises': UNIT_7_VIDEO,
   'class-ix-english-class-ix-english-unit-8-notes': UNIT_8_VIDEO,
   'class-ix-english-class-ix-english-unit-8-solved-textbook-exercises': UNIT_8_VIDEO,
+  'class-x-english-class-x-english-unit-1-notes': CLASS_X_UNIT_1_VIDEO,
+  'class-x-english-class-x-english-unit-1-solved-textbook-exercises': CLASS_X_UNIT_1_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
