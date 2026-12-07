@@ -449,7 +449,7 @@ export default function AgFormBuilder({ config }: { config: AgFormConfig }) {
             ) : null}
             <p className="mt-3 rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600">
               This is an unofficial typing aid that reproduces the layout of the standard form so it can be filled neatly
-              and printed. Your data stays in your own browser. Always check the current official form with your DDO or
+              and printed. Always check the current official form with your DDO or
               the concerned office before submission.
             </p>
           </section>
@@ -459,7 +459,7 @@ export default function AgFormBuilder({ config }: { config: AgFormConfig }) {
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300">For schools &amp; DDO offices</p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Fill these forms for your whole staff in one click</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
-              These forms are free forever. If your office wants staff records entered once and every government form
+              If your office wants staff records entered once and every government form
               generated automatically — with a submission register, Excel export and an admin login — The Master Sahib
               builds and hosts it for you.
             </p>

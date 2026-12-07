@@ -4,7 +4,7 @@ import AudioConverterClient from './AudioConverterClient';
 export const metadata: Metadata = {
   title: 'Audio Format Converter (WhatsApp OPUS to MP3, WAV, OGG) | The Master Store',
   description:
-    'Convert WhatsApp voice notes (OPUS, OGG, M4A, AAC) and other audio files to MP3, WAV, OGG, or AIFF right in your browser. Fast, free, and 100% private.',
+    'Convert WhatsApp voice notes (OPUS, OGG, M4A, AAC) and other audio files to MP3, WAV, OGG, or AIFF.',
   alternates: { canonical: '/the-master-store/audio-converter' },
   icons: {
     icon: [

@@ -152,9 +152,9 @@ export default function AdmissionFormResourcePage() {
             </Link>
             <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">School Admission Form Generator</h1>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-              This is the same A4 admission form used at GG/BSS Nishtar Road Campus, Karachi — now free for every school.
+              This is the same A4 admission form used at GG/BSS Nishtar Road Campus, Karachi.
               Enter your <strong>School Name</strong> and <strong>SEMIS Code</strong>, click Generate, then print or save as PDF
-              and photocopy as many blank forms as you need. Nothing is uploaded — your details stay in your own browser.
+              and photocopy as many blank forms as you need.
             </p>
           </div>
 
@@ -440,7 +440,7 @@ export default function AdmissionFormResourcePage() {
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300">Want more than a paper form?</p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Get an Online Admission Form for your school</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
-              The printable form above is free forever. If your school wants parents to fill the admission form online — with
+              If your school wants parents to fill the admission form online — with
               student photo upload, automatic CNIC &amp; B-Form formatting, date-of-birth in words, an admin dashboard, record
               search, Excel export and one-click printing — The Master Sahib builds and hosts it for you.
             </p>

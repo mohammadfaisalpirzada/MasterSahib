@@ -45,7 +45,7 @@ const pinnedApps: StoreItem[] = [
     features: [
       'Instant WhatsApp OPUS / OGG / M4A to MP3 conversion',
       'Batch convert to MP3, WAV, OGG, or AIFF with audio preview',
-      '100% private — runs locally in your browser with no uploads',
+      'Custom bitrate, sample rate, and mono/stereo output controls',
     ],
     icon: 'AudioWaveform',
     version: '1.0',

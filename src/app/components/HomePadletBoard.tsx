@@ -150,12 +150,7 @@ export default function HomePadletBoard() {
       <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
-              <span className="rounded-full border border-cyan-200 bg-cyan-100/80 px-2 py-1 text-cyan-800 dark:border-cyan-800/60 dark:bg-cyan-950/40 dark:text-cyan-300">
-                Public board: no login required
-              </span>
-            </p>
-            <h2 className="mt-1 text-2xl font-black text-slate-900 sm:text-3xl dark:text-white">Community Idea Padlet</h2>
+            <h2 className="text-2xl font-black text-slate-900 sm:text-3xl dark:text-white">Community Idea Padlet</h2>
             <p className="mt-2 max-w-3xl text-sm text-slate-600 sm:text-base dark:text-slate-400">
               Anyone can drop a new idea. Notes are pinned here in a live wall style so everyone can see and build on them.
             </p>

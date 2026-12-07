@@ -45,12 +45,11 @@ export default function GovtFormsPage() {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base">
             Ready-to-print official forms for government schools — admission form, no dues, bonafide, character
             certificate and more. Enter your school and student details once, and download a clean A4 PDF you can
-            print or photocopy. Free to use, nothing is uploaded to any server.
+            print or photocopy.
           </p>
           <div className="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
             <span className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">✅ {readyCount} forms ready</span>
             <span className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">🖨️ Print / Save as PDF</span>
-            <span className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">🔒 Data stays in your browser</span>
           </div>
         </header>
 

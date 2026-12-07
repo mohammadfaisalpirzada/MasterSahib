@@ -456,7 +456,7 @@ export default function CertificateBuilder({ config }: { config: CertificateConf
             <p className="text-xs font-bold uppercase tracking-widest text-amber-300">For schools &amp; offices</p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Want this as an online system?</h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">
-              These forms are free forever. If your school or office wants a proper online setup — staff records saved
+              If your school or office wants a proper online setup — staff records saved
               once, every certificate generated in one click, serial-numbered register, Excel export and an admin login —
               The Master Sahib builds and hosts it for you.
             </p>

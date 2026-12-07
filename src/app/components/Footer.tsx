@@ -238,12 +238,7 @@ export default function Footer() {
           <div className="flex flex-col items-center justify-between gap-3 text-xs text-slate-500 sm:flex-row dark:text-slate-400">
             <p>© {new Date().getFullYear()} The Master Sahib. Built for teachers, students, and educators.</p>
             <div className="flex items-center gap-4">
-              <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                All Systems Operational
-              </span>
-              <span>•</span>
-              <span>Mobile-Optimized & SLO-Friendly</span>
+              <span>The Master Sahib · Karachi, Pakistan</span>
             </div>
           </div>
         </div>

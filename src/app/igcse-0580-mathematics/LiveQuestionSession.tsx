@@ -96,7 +96,7 @@ export default function LiveQuestionSession() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-emerald-400/15 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[.16em] text-emerald-300"><span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" /> Live question session</span>
             <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">Answer. Learn. Improve—live.</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">Eight mixed Cambridge-style questions, 60 seconds each, with immediate marking and a worked explanation. No sign-in required.</p>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">Eight mixed Cambridge-style questions, 60 seconds each, with immediate marking and a worked explanation.</p>
           </div>
           <button onClick={start} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-4 text-sm font-black text-[#07152f] transition hover:-translate-y-0.5"><HiPlay className="h-5 w-5" /> Start live session</button>
         </div>

@@ -14,7 +14,6 @@ import {
   LuPlay,
   LuPlus,
   LuRefreshCw,
-  LuShieldCheck,
   LuSlidersHorizontal,
   LuSparkles,
   LuTrash2,
@@ -348,11 +347,6 @@ export default function AudioConverterClient() {
             <LuArrowLeft className="h-3.5 w-3.5 text-[#00D2FF]" />
             The Master Store
           </Link>
-
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-400/25">
-            <LuShieldCheck className="h-3.5 w-3.5" />
-            100% Private &middot; Offline in Browser
-          </div>
         </div>
       </header>
 
@@ -841,7 +835,7 @@ export default function AudioConverterClient() {
         </section>
 
         {/* Feature Highlights */}
-        <section className="mt-8 grid gap-4 sm:grid-cols-3">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 backdrop-blur">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#00D2FF]/15 text-[#00D2FF]">
               <LuFileAudio className="h-4 w-4" />
@@ -851,16 +845,6 @@ export default function AudioConverterClient() {
               Handles WhatsApp <code className="text-slate-300">.opus</code>,{' '}
               <code className="text-slate-300">.ogg</code>, <code className="text-slate-300">.m4a</code>, and{' '}
               <code className="text-slate-300">.aac</code> voice notes seamlessly on mobile and desktop.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 backdrop-blur">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
-              <LuShieldCheck className="h-4 w-4" />
-            </div>
-            <h2 className="mt-3 text-sm font-bold text-white">100% Private Processing</h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-400">
-              All audio decoding and encoding happens locally inside your browser. Your files are never uploaded to any server.
             </p>
           </div>
 

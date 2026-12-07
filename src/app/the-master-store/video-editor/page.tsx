@@ -490,9 +490,6 @@ export default function VideoEditorSoftwarePage() {
               <HiOutlineDownload className="h-4 w-4" />
               <span>Download APK</span>
             </a>
-            <span className="rounded-full bg-indigo-900/60 px-3 py-1 text-xs font-bold text-indigo-300 border border-indigo-700/50">
-              ⚡ 100% In-Browser Engine
-            </span>
           </div>
         </div>
       </header>

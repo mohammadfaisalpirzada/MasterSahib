@@ -7,7 +7,7 @@ const readyCount = govtFormItems.filter((item) => item.status === 'Ready').lengt
 const description =
   `${readyCount} ready-to-print official forms for Sindh government schools and employees — admission form, no dues (Bay-Baqi), ` +
   'no inquiry, bonafide, character certificate, school leaving certificate, leave application and the AG Sindh payroll ' +
-  'and pension forms. Fill your details and print a clean A4 PDF. Free, and nothing is uploaded.';
+  'and pension forms. Fill your details and print a clean A4 PDF.';
 
 export const metadata: Metadata = {
   title: 'Govt Educational Forms',
