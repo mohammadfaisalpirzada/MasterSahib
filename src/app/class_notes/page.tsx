@@ -627,7 +627,7 @@ function NotesReader() {
                     {showVideoPlayer && (
                       <div className="aspect-video w-full border-t border-[var(--line)] bg-black">
                         <iframe
-                          src={`https://www.youtube-nocookie.com/embed/${chapterVideo.youtubeId}?autoplay=1&rel=0`}
+                          src={`https://www.youtube-nocookie.com/embed/${chapterVideo.youtubeId}?rel=0`}
                           title={chapterVideo.title}
                           className="h-full w-full"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
