@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useSearchParams } from 'next/navigation';
+import Link from 'next/link';
 import Image from 'next/image';
 import {
   HiOutlineChevronDown,
@@ -14,7 +15,7 @@ import {
 
 import curriculumData from '@/data/curriculum-data.json';
 import { normalizeCurriculum, isPlanningChapter, type Chapter, type ClassItem } from './_lib/normalize';
-import { getChapterVideo } from './_lib/chapterVideos';
+import { getChapterVideo, getWatchPath, getWatchUrl } from './_lib/chapterVideos';
 import { parseChapterBlocks, tableOfContents } from './_lib/parseBlocks';
 import { smartCase, hasUrdu, shortTitle, topicFromSeries } from './_lib/text';
 import { SpeechProvider, ListenControls, ListenSettings, SpeakButton, useSpeech } from './_components/Speech';
@@ -150,6 +151,7 @@ function NotesReader() {
   const [fontSize, setFontSize] = useState<FontSize>('normal');
   const [practice, setPractice] = useState(false);
   const [showVideoPlayer, setShowVideoPlayer] = useState(false);
+  const [copiedVideoLink, setCopiedVideoLink] = useState(false);
   const chapterRef = useRef(chapterId);
   chapterRef.current = chapterId;
 
@@ -178,6 +180,9 @@ function NotesReader() {
     setTab(t === 'planning' ? 'planning' : 'notes');
     setSubjectId(s);
     setChapterId(ch);
+    if (searchParams?.get('video') === '1') {
+      setShowVideoPlayer(true);
+    }
     try {
       const prefs = JSON.parse(recall(PREFS) || '{}');
       if (prefs.theme) setTheme(prefs.theme);
@@ -246,8 +251,11 @@ function NotesReader() {
 
   useEffect(() => {
     stopSpeech();
-    setShowVideoPlayer(false);
-  }, [chapterId, stopSpeech]);
+    if (searchParams?.get('video') !== '1') {
+      setShowVideoPlayer(false);
+    }
+    setCopiedVideoLink(false);
+  }, [chapterId, stopSpeech, searchParams]);
 
   const openChapter = useCallback((sId: string, cId: string) => {
     setSubjectId(sId);
@@ -583,6 +591,28 @@ function NotesReader() {
                           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-4 py-1.5 text-[13px] font-bold text-white transition hover:bg-[var(--accent-strong)]"
                         >
                           {showVideoPlayer ? 'Hide Video' : 'Watch Here'}
+                        </button>
+                        <Link
+                          href={getWatchPath(chapterVideo)}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper)] px-4 py-1.5 text-[13px] font-bold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent-strong)]"
+                        >
+                          Video Page
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const url = getWatchUrl(chapterVideo);
+                            try {
+                              await navigator.clipboard.writeText(url);
+                            } catch {
+                              // ignore clipboard fallback
+                            }
+                            setCopiedVideoLink(true);
+                            window.setTimeout(() => setCopiedVideoLink(false), 2000);
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--paper)] px-4 py-1.5 text-[13px] font-bold text-[var(--ink)] transition hover:border-[var(--accent)] hover:text-[var(--accent-strong)]"
+                        >
+                          {copiedVideoLink ? 'Link Copied' : 'Copy Link'}
                         </button>
                         <a
                           href={chapterVideo.url}
