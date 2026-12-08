@@ -341,45 +341,43 @@ export default function MasterBlogsPage() {
       )}
 
       {/* Top Header & Breadcrumb */}
-      <section
-        className="relative border-b border-white/10 text-white shadow-md"
-        style={{
-          background: `linear-gradient(135deg, ${theme.primaryHover} 0%, ${theme.primary} 50%, ${theme.secondary} 100%)`,
-        }}
-      >
+      <section className="relative overflow-hidden border-b border-slate-800/40 bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] text-white shadow-md">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400"
+        />
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-200">
-                <Link href="/" className="hover:underline flex items-center gap-1">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-300">
+                <Link href="/" className="flex items-center gap-1 hover:text-white">
                   <HiOutlineArrowLeft className="h-3.5 w-3.5" /> Home
                 </Link>
                 <span>/</span>
                 <span>Master Blogs</span>
               </div>
-              <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl flex items-center gap-3">
-                <HiOutlineNewspaper className="h-9 w-9 text-cyan-200" />
+              <h1 className="mt-2 flex items-center gap-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <HiOutlineNewspaper className="h-8 w-8 text-teal-300" />
                 Master Sahib Blogs &amp; Posters
               </h1>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-cyan-100 sm:text-base">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
                 دی ماسٹر صاحب ایجوکیشنل بلاگز، اسکول نوٹیفکیشنز، اسٹڈی گائیڈز اور معلوماتی پوسٹرز کا مکمل پورٹل۔
               </p>
             </div>
 
             {/* Admin Badges & Upload Button */}
             {isAdmin && (
-              <div className="flex flex-wrap items-center gap-2.5 rounded-2xl bg-black/25 p-3 backdrop-blur border border-white/20">
+              <div className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-white/15 bg-white/10 p-3 backdrop-blur">
                 <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
-                  <span>👑</span>
-                  <span>Master Admin Active</span>
+                  <span>Admin Mode</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowUploadModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-black text-slate-900 shadow-md transition hover:bg-amber-100 hover:scale-105"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#0f294a] shadow-sm transition hover:bg-teal-50"
                 >
-                  <HiOutlinePlus className="h-4 w-4 text-emerald-600 font-bold" />
-                  + New Poster / Blog
+                  <HiOutlinePlus className="h-4 w-4 text-teal-700" />
+                  New Poster / Blog
                 </button>
               </div>
             )}

@@ -206,15 +206,15 @@ export default function CertificateBuilder({ config }: { config: CertificateConf
         .af-cert-body p { margin-bottom: 12px; }
       `}</style>
 
-      <main className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6">
+      <main className="min-h-screen bg-[var(--ms-bg-main)] px-4 py-8 text-slate-900 dark:text-slate-100 sm:px-6 transition-colors duration-300">
         <div className="mx-auto max-w-4xl space-y-5">
           {/* Intro */}
-          <div className="af-no-print">
-            <Link href="/govt-forms" className="text-sm font-semibold text-[#1a3a6b] hover:underline">
+          <div className="af-no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111c2e] sm:p-6">
+            <Link href="/govt-forms" className="text-xs font-semibold text-[#0f294a] hover:text-teal-700 dark:text-teal-400">
               ← Back to Govt Educational Forms
             </Link>
-            <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">{config.pageTitle}</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{config.pageIntro}</p>
+            <h1 className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">{config.pageTitle}</h1>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{config.pageIntro}</p>
           </div>
 
           {/* Step 1 — letterhead */}

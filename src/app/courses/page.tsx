@@ -74,16 +74,20 @@ const pastCourses: PastCourse[] = [
 
 export default function CoursesPage() {
   return (
-    <main className="bg-[#f7f7fb] text-slate-900">
+    <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(79,70,229,.55),transparent_34%),radial-gradient(circle_at_10%_90%,rgba(6,182,212,.22),transparent_30%)]" />
-        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-          <div className="flex items-center gap-2 text-sm font-bold text-indigo-200">
-            <Link href="/">Home</Link><span>/</span><span className="text-white">Courses</span>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400"
+        />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(13,148,136,.32),transparent_36%),radial-gradient(circle_at_10%_90%,rgba(245,158,11,.16),transparent_30%)]" />
+        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
+          <div className="flex items-center gap-2 text-sm font-semibold text-teal-200">
+            <Link href="/" className="hover:text-white">Home</Link><span>/</span><span className="text-white">Courses</span>
           </div>
-          <span className="mt-10 inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[.18em] text-cyan-200">
-            Courses by The Master Sahib
+          <span className="mt-8 inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-teal-300/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-teal-200">
+            The Master Sahib &middot; Smart Learning
           </span>
           <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.07] sm:text-6xl">
             Practical courses for <span className="text-amber-300">modern educators.</span>

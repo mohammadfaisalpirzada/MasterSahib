@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { HiOutlineSearch, HiOutlineX } from 'react-icons/hi';
+import PageHero from '@/app/components/PageHero';
 
 type PadletPin = {
   id: string;
@@ -17,11 +18,11 @@ type PadletApiResponse = {
   message?: string;
 };
 
-const padletStyles = [
-  'rotate-[-1deg] bg-gradient-to-br from-amber-50 to-orange-100 border-amber-200',
-  'rotate-[1deg] bg-gradient-to-br from-cyan-50 to-sky-100 border-cyan-200',
-  'rotate-[-2deg] bg-gradient-to-br from-emerald-50 to-teal-100 border-emerald-200',
-  'rotate-[2deg] bg-gradient-to-br from-fuchsia-50 to-pink-100 border-fuchsia-200',
+const cardAccents = [
+  'border-t-4 border-t-[#0f294a] dark:border-t-sky-400',
+  'border-t-4 border-t-teal-600 dark:border-t-teal-400',
+  'border-t-4 border-t-amber-500 dark:border-t-amber-400',
+  'border-t-4 border-t-slate-500 dark:border-t-slate-400',
 ];
 
 const formatPinDate = (iso: string) => {
@@ -29,8 +30,6 @@ const formatPinDate = (iso: string) => {
   if (Number.isNaN(date.getTime())) {
     return 'Just now';
   }
-
-  // Use explicit locale and manual formatting to avoid hydration mismatch
   const day = date.getUTCDate().toString().padStart(2, '0');
   const month = date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
   const hour = date.getUTCHours().toString().padStart(2, '0');
@@ -43,13 +42,8 @@ const ensureUniquePadletPins = (items: PadletPin[]): PadletPin[] => {
   return items.map((item) => {
     const count = seenIds.get(item.id) || 0;
     seenIds.set(item.id, count + 1);
-    if (count === 0) {
-      return item;
-    }
-    return {
-      ...item,
-      id: `${item.id}-${count}`,
-    };
+    if (count === 0) return item;
+    return { ...item, id: `${item.id}-${count}` };
   });
 };
 
@@ -91,79 +85,91 @@ export default function PadletPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] px-4 py-8 text-slate-900 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Public Board</p>
-              <h1 className="mt-1 text-3xl font-black text-slate-900 sm:text-4xl">Padlet Idea Wall</h1>
-              <p className="mt-2 text-sm text-slate-600 sm:text-base">
-                Explore all posted ideas in one place. Scroll, search, and review every pinned suggestion.
-              </p>
-            </div>
+    <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <PageHero
+        eyebrow="The Master Sahib · Community Board"
+        title="Community Idea Wall"
+        description="Explore educational ideas, feature suggestions, and classroom notes shared by teachers and students."
+        backHref="/"
+        backLabel="Back to Home"
+        meta={
+          <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-teal-200 ring-1 ring-white/15">
+            {pins.length} Shared Notes
+          </span>
+        }
+      />
 
-            <div className="flex flex-wrap gap-3">
-              <input
-                type="text"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search by idea or author"
-                className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-slate-500"
-              />
-              <Link
-                href="/"
-                className="inline-flex min-h-[44px] items-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-700"
-              >
-                Back to Home
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {loading ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">Loading ideas...</div>
-        ) : null}
-
-        {error ? (
-          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5 text-sm text-rose-700">{error}</div>
-        ) : null}
-
-        {!loading && !error ? (
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredPins.slice(0, visibleCount).map((pin, index) => (
-              <article
-                key={`${pin.id}-${pin.createdAt}-${index}`}
-                className={`relative rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 ${padletStyles[pin.styleIndex % padletStyles.length]}`}
-              >
-                <span className="absolute -top-2 left-6 inline-flex h-4 w-4 rounded-full border border-white bg-slate-700 shadow" />
-                <p className="text-sm leading-6 text-slate-800">{pin.idea}</p>
-                <div className="mt-3 flex items-center justify-between text-xs font-semibold text-slate-600">
-                  <span>{pin.author}</span>
-                  <span>{formatPinDate(pin.createdAt)}</span>
-                </div>
-              </article>
-            ))}
-
-            {filteredPins.length === 0 ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600 sm:col-span-2 lg:col-span-3 xl:col-span-4">
-                No ideas found for your search.
-              </div>
-            ) : null}
-          </section>
-        ) : null}
-
-        {!loading && !error && filteredPins.length > visibleCount ? (
-          <div className="flex justify-center">
+      <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        {/* Search */}
+        <div className="relative max-w-md">
+          <HiOutlineSearch
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search ideas or contributor names..."
+            aria-label="Search community ideas"
+            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-white pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 shadow-sm focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-[#111c2e] dark:text-white"
+          />
+          {query ? (
             <button
               type="button"
-              onClick={() => setVisibleCount((current) => current + 24)}
-              className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-400"
+              onClick={() => setQuery('')}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
-              Load More Ideas
+              <HiOutlineX className="h-4 w-4" />
             </button>
+          ) : null}
+        </div>
+
+        {loading ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-[#111c2e] dark:text-slate-400">
+            Loading community notes...
           </div>
-        ) : null}
+        ) : error ? (
+          <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-sm font-medium text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-300">
+            {error}
+          </div>
+        ) : filteredPins.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center text-sm text-slate-600 dark:border-slate-800 dark:bg-[#111c2e] dark:text-slate-400">
+            No matching notes found.
+          </div>
+        ) : (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredPins.slice(0, visibleCount).map((pin, idx) => (
+                <article
+                  key={pin.id}
+                  className={`flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md dark:border-slate-800 dark:bg-[#111c2e] ${
+                    cardAccents[(pin.styleIndex ?? idx) % cardAccents.length]
+                  }`}
+                >
+                  <p className="text-sm leading-relaxed text-slate-800 dark:text-slate-200">{pin.idea}</p>
+                  <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <span className="font-semibold text-slate-800 dark:text-slate-200">{pin.author || 'Educator'}</span>
+                    <span>{formatPinDate(pin.createdAt)}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            {filteredPins.length > visibleCount ? (
+              <div className="pt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 24)}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#0f294a] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#163a66] dark:bg-teal-600 dark:hover:bg-teal-500"
+                >
+                  Load More Notes
+                </button>
+              </div>
+            ) : null}
+          </>
+        )}
       </div>
     </main>
   );

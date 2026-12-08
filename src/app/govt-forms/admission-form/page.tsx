@@ -143,15 +143,15 @@ export default function AdmissionFormResourcePage() {
         }
       `}</style>
 
-      <main className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6">
+      <main className="min-h-screen bg-[var(--ms-bg-main)] px-4 py-8 text-slate-900 dark:text-slate-100 sm:px-6 transition-colors duration-300">
         <div className="mx-auto max-w-4xl space-y-5">
           {/* ---------- Intro ---------- */}
-          <div className="af-no-print">
-            <Link href="/govt-forms" className="text-sm font-semibold text-[#1a3a6b] hover:underline">
+          <div className="af-no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111c2e] sm:p-6">
+            <Link href="/govt-forms" className="text-xs font-semibold text-[#0f294a] hover:text-teal-700 dark:text-teal-400">
               ← Back to Govt Educational Forms
             </Link>
-            <h1 className="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">School Admission Form Generator</h1>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+            <h1 className="mt-3 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">School Admission Form Generator</h1>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               This is the same A4 admission form used at GG/BSS Nishtar Road Campus, Karachi.
               Enter your <strong>School Name</strong> and <strong>SEMIS Code</strong>, click Generate, then print or save as PDF
               and photocopy as many blank forms as you need.

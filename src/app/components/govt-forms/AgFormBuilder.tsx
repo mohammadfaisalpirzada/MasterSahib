@@ -299,23 +299,23 @@ export default function AgFormBuilder({ config }: { config: AgFormConfig }) {
         .ag-table td.h { height: 22px; }
       `}</style>
 
-      <main className="min-h-screen bg-slate-100 px-4 py-8 sm:px-6">
+      <main className="min-h-screen bg-[var(--ms-bg-main)] px-4 py-8 text-slate-900 dark:text-slate-100 sm:px-6 transition-colors duration-300">
         <div className={`mx-auto space-y-5 ${landscape ? 'max-w-6xl' : 'max-w-4xl'}`}>
           {/* Intro */}
-          <div className="ag-no-print">
-            <Link href="/govt-forms" className="text-sm font-semibold text-[#1a3a6b] hover:underline">
+          <div className="ag-no-print rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#111c2e] sm:p-6">
+            <Link href="/govt-forms" className="text-xs font-semibold text-[#0f294a] hover:text-teal-700 dark:text-teal-400">
               ← Back to Govt Educational Forms
             </Link>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{config.pageTitle}</h1>
+              <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">{config.pageTitle}</h1>
               {config.formCode ? (
-                <span className="rounded-full bg-[#1a3a6b] px-3 py-1 text-xs font-bold text-white">{config.formCode}</span>
+                <span className="rounded-full bg-[#0f294a] px-3 py-1 text-xs font-bold text-white dark:bg-teal-600">{config.formCode}</span>
               ) : null}
-              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">
+              <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">
                 {landscape ? 'A4 Landscape' : 'A4 Portrait'}
               </span>
             </div>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{config.pageIntro}</p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">{config.pageIntro}</p>
           </div>
 
           {/* Step 1 — fill */}

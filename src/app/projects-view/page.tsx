@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsViewIndexPage() {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] p-4 text-slate-100">
+      <div className="w-full max-w-md rounded-2xl border border-white/15 bg-[#111c2e] p-8 text-center shadow-2xl">
         <div className="w-16 h-16 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-400 flex items-center justify-center mx-auto mb-5 text-3xl">
           <HiOutlineShieldCheck className="w-8 h-8" />
         </div>

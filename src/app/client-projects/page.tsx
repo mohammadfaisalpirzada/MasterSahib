@@ -27,23 +27,18 @@ export default async function ClientProjectsPage() {
   const projects = Object.values(projectsRecord);
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-slate-950 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-1 rounded-md border border-indigo-200 dark:border-indigo-800">
-            Owner Private Space
-          </span>
+    <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="border-b border-slate-800/40 bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] px-4 py-9 text-white sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">The Master Sahib &middot; Owner Workspace</p>
+          <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">Client Projects Space</h1>
+          <p className="mt-2 max-w-2xl text-sm text-slate-200">
+            Sync, manage access keys, and share watermarked deliverable previews with clients before final handover.
+          </p>
         </div>
-        <h1 className="mt-3 text-3xl font-black text-slate-950 dark:text-white sm:text-4xl">
-          Client Projects Space
-        </h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          Sync, manage access keys, and share watermarked deliverable previews with clients before final handover.
-        </p>
-
-        <div className="mt-8">
-          <ClientProjectsDashboard initialProjects={projects} />
-        </div>
+      </div>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+        <ClientProjectsDashboard initialProjects={projects} />
       </div>
     </main>
   );

@@ -274,71 +274,72 @@ export default function TeachingLicensePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <main className="min-h-screen bg-[#f4f7fb] text-slate-900">
+      <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
         {/* ═══════════ HERO SECTION ═══════════ */}
-        <section className="relative overflow-hidden border-b border-slate-200/70 bg-white">
-          <div className="absolute -left-20 top-[-120px] h-64 w-64 rounded-full bg-emerald-200/50 blur-3xl" />
-          <div className="absolute right-[-90px] top-14 h-72 w-72 rounded-full bg-cyan-200/45 blur-3xl" />
-
-          <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pt-16">
+        <section className="relative overflow-hidden border-b border-slate-800/40 bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] text-white">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400"
+          />
+          <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 lg:px-8 lg:pt-14">
             <div className="mx-auto max-w-4xl text-center">
-              <p className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-                STEDA Study Guide &amp; Resources
+              <p className="inline-flex rounded-full border border-teal-300/25 bg-teal-300/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-teal-200">
+                The Master Sahib &middot; STEDA Study Guide
               </p>
 
-              <h1 className="mt-6 text-4xl font-black leading-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              <h1 className="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
                 Sindh Teaching License
-                <span className="block bg-gradient-to-r from-emerald-600 via-cyan-600 to-blue-700 bg-clip-text text-transparent">
+                <span className="block text-teal-300">
                   (STEDA) Examination Guide
                 </span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                Complete guide for the <strong>Sindh Teaching License</strong> examination.
+              <p className="mx-auto mt-5 max-w-3xl text-sm leading-relaxed text-slate-200 sm:text-base">
+                Complete guide for the <strong className="text-white">Sindh Teaching License</strong> examination.
                 Learn about eligibility, exam pattern, syllabus, preparation tips, and the application process
-                for the <strong>Teacher Learning License</strong> in Sindh province.
+                for the <strong className="text-white">Teacher Learning License</strong> in Sindh province.
               </p>
 
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <div className="mt-7 flex flex-wrap justify-center gap-3">
                 <Link
                   href="/teaching-license/hub"
-                  className="rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-700"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-teal-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-500"
                 >
-                  Open Learning Hub →
+                  Open Learning Hub &rarr;
                 </Link>
                 <Link
                   href="#syllabus"
-                  className="rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-400"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
                 >
                   View Syllabus
                 </Link>
                 <Link
                   href="#preparation"
-                  className="rounded-2xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-400"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15"
                 >
                   Preparation Tips
                 </Link>
                 <Link
                   href="#faq"
-                  className="rounded-2xl border border-emerald-300 bg-emerald-50 px-6 py-3 text-sm font-semibold text-emerald-700 transition hover:-translate-y-0.5 hover:bg-emerald-100"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-amber-300/40 bg-amber-400/15 px-5 py-2.5 text-sm font-semibold text-amber-200 transition hover:bg-amber-400/25"
                 >
                   FAQ
                 </Link>
               </div>
 
               {/* Quick Stats */}
-              <div className="mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center">
-                  <p className="text-xl font-black text-slate-900 sm:text-2xl">100</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Total Marks</p>
+              <div className="mx-auto mt-9 grid max-w-2xl grid-cols-3 gap-3">
+                <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-4 text-center backdrop-blur">
+                  <p className="text-xl font-extrabold text-white sm:text-2xl">100</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-teal-200">Total Marks</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center">
-                  <p className="text-xl font-black text-slate-900 sm:text-2xl">2-3 Hrs</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Duration</p>
+                <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-4 text-center backdrop-blur">
+                  <p className="text-xl font-extrabold text-white sm:text-2xl">2-3 Hrs</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-teal-200">Duration</p>
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-4 text-center">
-                  <p className="text-xl font-black text-slate-900 sm:text-2xl">MCQs</p>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">Exam Format</p>
+                <div className="rounded-2xl border border-white/15 bg-white/10 px-3 py-4 text-center backdrop-blur">
+                  <p className="text-xl font-extrabold text-white sm:text-2xl">MCQs</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-teal-200">Exam Format</p>
                 </div>
               </div>
             </div>

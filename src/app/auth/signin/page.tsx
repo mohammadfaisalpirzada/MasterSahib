@@ -127,8 +127,8 @@ function SignInPageContent() {
 
   if (status === 'authenticated') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 px-4">
-        <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center text-slate-600 shadow-2xl">
+      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] px-4">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm font-medium text-slate-600 shadow-2xl dark:border-slate-800 dark:bg-[#111c2e] dark:text-slate-300">
           Redirecting...
         </div>
       </div>
@@ -145,17 +145,20 @@ function SignInPageContent() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 to-slate-800 px-4">
-      <div className="w-full max-w-md space-y-8 rounded-3xl bg-white p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] px-4">
+      <div className="w-full max-w-md space-y-7 rounded-2xl border border-slate-200/80 bg-white p-8 shadow-2xl dark:border-slate-800 dark:bg-[#111c2e]">
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-slate-900">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-700 dark:text-teal-400">
+            Smart Learning
+          </p>
+          <h1 className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
             {globalSignout ? 'Signing You Out' : isGgssCallback ? 'GGSS Nishtar Road' : 'The Master Sahib'}
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             {globalSignout
               ? 'Please wait while we clear your main account session.'
               : isGgssCallback
-                ? 'Secure Google sign-in required for staff portal access'
+                ? 'Google sign-in required for staff portal access'
                 : 'Sign in to your account to continue'}
           </p>
         </div>
@@ -164,7 +167,7 @@ function SignInPageContent() {
           <button
             onClick={handleGoogleSignIn}
             disabled={isLoading || globalSignout}
-            className="flex w-full items-center justify-center gap-3 rounded-xl border-2 border-slate-200 bg-white px-4 py-3 font-semibold text-slate-800 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+            className="flex min-h-[46px] w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-teal-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24">
               <path

@@ -162,29 +162,32 @@ export default function IGCSE0580Page() {
   const progress = Math.round((completedTopics / chapter.topics.length) * 100);
 
   return (
-    <main className="min-h-screen bg-[#f4f7fb] text-slate-900">
-      <section className="relative isolate overflow-hidden bg-[#07152f] text-white">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(59,130,246,.28),transparent_32%),radial-gradient(circle_at_15%_80%,rgba(34,211,238,.16),transparent_26%)]" />
-        <div className="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.06)_1px,transparent_1px)] [background-size:40px_40px]" />
+    <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-400 via-sky-400 to-amber-400"
+        />
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_20%,rgba(13,148,136,.28),transparent_34%),radial-gradient(circle_at_15%_80%,rgba(245,158,11,.14),transparent_28%)]" />
 
-        <div className="mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-20">
+        <div className="mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-16">
           <nav className="flex items-center justify-between">
-            <Link href="/educational-resources" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white">
-              <HiArrowLeft className="h-4 w-4" /> Educational resources
+            <Link href="/educational-resources" className="inline-flex items-center gap-2 text-sm font-semibold text-teal-200 transition hover:text-white">
+              <HiArrowLeft className="h-4 w-4" /> Educational Resources
             </Link>
-            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-cyan-100 backdrop-blur">
-              Cambridge IGCSE · 0580
+            <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-teal-200 backdrop-blur">
+              Cambridge IGCSE &middot; 0580
             </span>
           </nav>
 
-          <div className="mt-12 grid items-end gap-10 lg:grid-cols-[1fr_340px]">
+          <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1fr_340px]">
             <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-cyan-200">
-                <span>📐</span> Personal learning space
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-300/20 bg-teal-300/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[.18em] text-teal-200">
+                The Master Sahib &middot; Study Guide
               </div>
-              <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
                 Mathematics, made
-                <span className="block bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text text-transparent">clear and memorable.</span>
+                <span className="block text-teal-300">clear and memorable.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
                 Sabrina&apos;s complete 0580 companion—focused explanations, worked examples, smart revision and practice in one calm workspace.

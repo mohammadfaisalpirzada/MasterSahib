@@ -18,13 +18,15 @@ export default async function MyPresentationsPage() {
   const presentations = await getDrivePresentations();
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-8">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-600">Private space</p>
-        <h1 className="mt-2 text-3xl font-black text-slate-950 sm:text-4xl">My Presentations</h1>
-        <div className="mt-8">
-          <PresentationLibrary presentations={presentations} driveConnected={Boolean((session as typeof session & { googleDriveAccessToken?: string }).googleDriveAccessToken)} />
+    <main className="min-h-screen bg-[var(--ms-bg-main)] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+      <div className="border-b border-slate-800/40 bg-gradient-to-br from-[#0b1f3a] via-[#0f294a] to-[#13355e] px-4 py-9 text-white sm:px-8">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">The Master Sahib &middot; Workspace</p>
+          <h1 className="mt-2 text-2xl font-extrabold sm:text-3xl">My Presentations</h1>
         </div>
+      </div>
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+        <PresentationLibrary presentations={presentations} driveConnected={Boolean((session as typeof session & { googleDriveAccessToken?: string }).googleDriveAccessToken)} />
       </div>
     </main>
   );
