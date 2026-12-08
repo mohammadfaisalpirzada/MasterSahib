@@ -141,6 +141,19 @@ const CLASS_X_UNIT_2_VIDEO: ChapterVideo = {
   exercisesChapterId: 'class-x-english-class-x-english-unit-2-solved-textbook-exercises',
 };
 
+const CLASS_X_UNIT_3_VIDEO: ChapterVideo = {
+  slug: 'class-10-english-unit-3',
+  youtubeId: '6Q8oPxFAafM',
+  url: 'https://youtu.be/6Q8oPxFAafM',
+  title: 'Class 10 English Unit 3: King Bruce and the Spider',
+  duration: '9:00',
+  classId: 'class-x',
+  classLabel: 'Class 10 (Matric Part 2)',
+  subjectId: 'class-x-english',
+  notesChapterId: 'class-x-english-class-x-english-unit-3-notes',
+  exercisesChapterId: 'class-x-english-class-x-english-unit-3-solved-textbook-exercises',
+};
+
 export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   UNIT_1_VIDEO,
   UNIT_2_VIDEO,
@@ -152,6 +165,7 @@ export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   UNIT_8_VIDEO,
   CLASS_X_UNIT_1_VIDEO,
   CLASS_X_UNIT_2_VIDEO,
+  CLASS_X_UNIT_3_VIDEO,
 ];
 
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = Object.fromEntries(
