@@ -78,6 +78,8 @@ export default function Navbar() {
   const [openDesktopDropdown, setOpenDesktopDropdown] = useState<string | null>(null);
   const [openMobileDropdown, setOpenMobileDropdown] = useState<string | null>(null);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
   const [isDark, setIsDark] = useState(false);
   const pathname = usePathname();
   const safePathname = pathname || '/';
@@ -85,6 +87,7 @@ export default function Navbar() {
   const signInHref = `/auth/signin?callbackUrl=${encodeURIComponent(safePathname)}`;
   const { data: session, status } = useSession();
   const canAccessPresentations = session?.user?.email?.toLowerCase() === presentationOwnerEmail;
+  const userInitial = (session?.user?.name || session?.user?.email || 'U').trim().charAt(0).toUpperCase();
   const headerRef = useRef<HTMLElement | null>(null);
   const moreMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -405,28 +408,47 @@ export default function Navbar() {
           </div>
 
           {status === 'loading' ? (
-            <div className={`rounded-full border border-white/60 bg-white/60 px-4 py-2 text-sm ${isLightNav ? 'text-slate-900' : 'text-indigo-50'}`}>
-              Loading...
-            </div>
+            <div className="h-9 w-24 animate-pulse rounded-full border border-white/15 bg-white/10" />
           ) : session ? (
-            <div className="flex items-center gap-3 rounded-full border border-white/80 bg-white/80 px-3 py-1.5 shadow-sm">
-              {session.user?.image && (
-                <div className="h-8 w-8 overflow-hidden rounded-full border border-slate-200">
-                  <Image
+            <div
+              className={`flex items-center gap-2.5 rounded-full border py-1 pl-1.5 pr-3 shadow-sm ${
+                isLightNav
+                  ? 'border-slate-200 bg-white text-slate-900'
+                  : 'border-white/20 bg-white/10 text-white backdrop-blur-sm'
+              }`}
+            >
+              <div className="relative h-8 w-8 shrink-0">
+                {session.user?.image && !avatarError ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
                     src={session.user.image}
                     alt={session.user.name || 'Profile'}
-                    width={32}
-                    height={32}
-                    className="h-full w-full object-cover"
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarError(true)}
+                    className="h-8 w-8 rounded-full object-cover ring-2 ring-teal-400/80"
                   />
-                </div>
-              )}
-              <div className="text-xs leading-snug">
-                <span className={`font-semibold ${isLightNav ? 'text-slate-900' : 'text-white'}`}>{session.user?.name || 'User'}</span>
+                ) : (
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white ring-2 ring-teal-300/60">
+                    {userInitial}
+                  </span>
+                )}
+                <span
+                  title="Signed in"
+                  className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0f294a]"
+                />
+              </div>
+              <div className="flex items-center gap-2 text-xs leading-snug">
+                <span className={`max-w-[130px] truncate font-semibold ${isLightNav ? 'text-slate-900' : 'text-white'}`}>
+                  {session.user?.name || 'User'}
+                </span>
                 <button
                   type="button"
                   onClick={() => signOut()}
-                  className={`ml-2 inline whitespace-nowrap text-xs font-medium transition underline-offset-2 hover:underline ${isLightNav ? 'text-slate-600 hover:text-slate-950' : 'text-indigo-100 hover:text-white'}`}
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
+                    isLightNav
+                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : 'bg-white/15 text-slate-100 hover:bg-white/25'
+                  }`}
                 >
                   Sign out
                 </button>
@@ -435,10 +457,10 @@ export default function Navbar() {
           ) : (
             <button
               onClick={handleNavbarSignIn}
-              className={`rounded-full border px-4 py-2 text-sm font-bold shadow-sm transition ${
+              className={`min-h-[38px] rounded-full border px-4 py-1.5 text-sm font-semibold shadow-sm transition ${
                 isLightNav
                   ? 'border-white bg-white text-slate-900 hover:bg-slate-50'
-                  : 'border-white bg-white/20 text-white hover:bg-white/30'
+                  : 'border-white/30 bg-white/15 text-white hover:bg-white/25'
               }`}
             >
               Sign in
@@ -446,7 +468,89 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="relative flex items-center gap-2 lg:hidden">
+          {status === 'loading' ? (
+            <div className="h-9 w-9 animate-pulse rounded-full bg-white/15" />
+          ) : session ? (
+            <button
+              type="button"
+              onClick={() => setIsAccountOpen((current) => !current)}
+              aria-label={`Signed in as ${session.user?.name || 'User'}`}
+              title={`Signed in as ${session.user?.name || 'User'}`}
+              className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-300"
+            >
+              {session.user?.image && !avatarError ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={session.user.image}
+                  alt={session.user.name || 'Profile'}
+                  referrerPolicy="no-referrer"
+                  onError={() => setAvatarError(true)}
+                  className="h-9 w-9 rounded-full object-cover ring-2 ring-teal-400"
+                />
+              ) : (
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white ring-2 ring-teal-300">
+                  {userInitial}
+                </span>
+              )}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-[#0f294a]"
+              />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNavbarSignIn}
+              className="inline-flex min-h-[36px] items-center rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-semibold text-white transition hover:bg-white/25"
+            >
+              Sign in
+            </button>
+          )}
+
+          {isAccountOpen && session ? (
+            <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-4 text-slate-900 shadow-2xl dark:border-slate-700 dark:bg-[#111c2e] dark:text-white">
+              <div className="flex items-center gap-3">
+                {session.user?.image && !avatarError ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={session.user.image}
+                    alt={session.user.name || 'Profile'}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarError(true)}
+                    className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-teal-500/70"
+                  />
+                ) : (
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">
+                    {userInitial}
+                  </span>
+                )}
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-bold text-slate-900 dark:text-white">
+                    {session.user?.name || 'User'}
+                  </p>
+                  <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                    {session.user?.email}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Signed in</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsAccountOpen(false);
+                  void signOut();
+                }}
+                className="mt-3 w-full min-h-[40px] rounded-xl bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800 transition hover:bg-rose-50 hover:text-rose-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-rose-950/60 dark:hover:text-rose-300"
+              >
+                Sign out
+              </button>
+            </div>
+          ) : null}
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -467,7 +571,10 @@ export default function Navbar() {
                 ? 'border-white/80 bg-white/75 text-slate-900 hover:bg-white shadow-sm'
                 : 'border-white/30 bg-white/10 text-white hover:bg-white/20'
             }`}
-            onClick={() => setIsMobileOpen((current) => !current)}
+            onClick={() => {
+              setIsAccountOpen(false);
+              setIsMobileOpen((current) => !current);
+            }}
             aria-label={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             title={isMobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
@@ -593,7 +700,7 @@ export default function Navbar() {
                     className="mt-3 block rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-base font-semibold text-white transition hover:bg-white/20"
                     onClick={() => setIsMobileOpen(false)}
                   >
-                    💼 Client Projects
+                    Client Projects
                   </Link>
                   <Link
                     href="/my-presentations"
@@ -606,24 +713,33 @@ export default function Navbar() {
               ) : null}
 
               {status === 'loading' ? (
-                <div className="mt-3 text-sm text-indigo-100">Loading...</div>
+                <div className="mt-3 text-sm text-slate-200">Loading...</div>
               ) : session ? (
                 <div className="mt-4 rounded-xl border border-white/20 bg-white/10 p-3">
                   <div className="flex items-center gap-3">
-                    {session.user?.image && (
-                      <div className="h-10 w-10 overflow-hidden rounded-full border border-white/30">
-                        <Image
+                    <div className="relative h-10 w-10 shrink-0">
+                      {session.user?.image && !avatarError ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
                           src={session.user.image}
                           alt={session.user.name || 'Profile'}
-                          width={40}
-                          height={40}
-                          className="h-full w-full object-cover"
+                          referrerPolicy="no-referrer"
+                          onError={() => setAvatarError(true)}
+                          className="h-10 w-10 rounded-full object-cover ring-2 ring-teal-400"
                         />
-                      </div>
-                    )}
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold text-white">{session.user?.name || 'User'}</p>
-                      <p className="text-xs text-indigo-100">{session.user?.email}</p>
+                      ) : (
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">
+                          {userInitial}
+                        </span>
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-400 ring-2 ring-slate-900"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-white">{session.user?.name || 'User'}</p>
+                      <p className="truncate text-xs text-slate-300">{session.user?.email}</p>
                     </div>
                   </div>
                   <button
