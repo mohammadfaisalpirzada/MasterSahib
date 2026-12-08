@@ -59,47 +59,52 @@ html {
 }
 
 :root {
-  /* Centralized Theme: Graphite Palette (#C1C0C2, #F5E9E7, #837D68, #8A9DB1, #ECC5C6) */
-  --ms-bg-main: #F5E9E7;
+  /* Centralized Theme: Smart Learning Deep Navy, Crisp White, Slate & Teal/Amber Accents */
+  --ms-bg-main: #f8fafc;
   --ms-bg-card: #ffffff;
-  --ms-bg-card-muted: #ECC5C6;
-  --ms-border: #C1C0C2;
-  --ms-text-primary: #1e293b;
-  --ms-text-secondary: #837D68;
+  --ms-bg-card-muted: #f1f5f9;
+  --ms-border: #e2e8f0;
+  --ms-text-primary: #0f172a;
+  --ms-text-secondary: #475569;
   --ms-text-muted: #64748b;
-  --ms-primary: #837D68;
-  --ms-primary-hover: #8A9DB1;
-  --ms-primary-light: #F5E9E7;
-  --ms-primary-text: #0f172a;
-  --ms-secondary: #ECC5C6;
-  --ms-accent-from: #837D68;
-  --ms-accent-via: #8A9DB1;
-  --ms-accent-to: #ECC5C6;
-  --ms-badge-bg: #F5E9E7;
-  --ms-badge-text: #837D68;
+  --ms-primary: #0f294a;
+  --ms-primary-hover: #163a66;
+  --ms-primary-light: #e0f2fe;
+  --ms-primary-text: #ffffff;
+  --ms-secondary: #0d9488;
+  --ms-accent-from: #0f294a;
+  --ms-accent-via: #0d9488;
+  --ms-accent-to: #d97706;
+  --ms-badge-bg: #f0fdfa;
+  --ms-badge-text: #0f766e;
 }
 
 html.dark {
   color-scheme: dark;
-  --ms-bg-main: #0b1120;
-  --ms-bg-card: #1e293b;
-  --ms-bg-card-muted: #0f172a;
-  --ms-border: #334155;
+  --ms-bg-main: #0b1220;
+  --ms-bg-card: #111c2e;
+  --ms-bg-card-muted: #162236;
+  --ms-border: #1e293b;
   --ms-text-primary: #f8fafc;
-  --ms-text-secondary: #94a3b8;
-  --ms-text-muted: #64748b;
-  --ms-primary-light: #1e3a5f;
-  --ms-badge-bg: #1e293b;
-  --ms-badge-text: #38bdf8;
+  --ms-text-secondary: #cbd5e1;
+  --ms-text-muted: #94a3b8;
+  --ms-primary-light: #172a45;
+  --ms-badge-bg: #132a3e;
+  --ms-badge-text: #2dd4bf;
 }
 
 body {
-  background-color: var(--ms-bg-main, #f2f8fa);
+  background-color: var(--ms-bg-main, #f8fafc);
   color: var(--ms-text-primary, #0f172a);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 img,

@@ -41,6 +41,32 @@ export type ThemePalette = {
 // Sober, light, cool ("thandy") weekly color palettes:
 export const COOL_SOBER_PALETTES: ThemePalette[] = [
   {
+    id: 'edtech-navy',
+    name: 'Smart Learning Navy, Slate & Teal',
+    description: 'Authoritative deep navy primary, crisp white and light-gray surfaces, with refined teal and warm amber accents.',
+    seasonTag: 'Smart Learning',
+    bgMain: '#f8fafc',
+    bgCard: '#ffffff',
+    bgCardMuted: '#f1f5f9',
+    borderSubtle: '#e2e8f0',
+    textPrimary: '#0f172a',
+    textSecondary: '#475569',
+    textMuted: '#64748b',
+    primary: '#0f294a',
+    primaryHover: '#163a66',
+    primaryLight: '#e0f2fe',
+    primaryText: '#ffffff',
+    secondary: '#0d9488',
+    accentFrom: '#0f294a',
+    accentVia: '#0d9488',
+    accentTo: '#d97706',
+    navGradient: 'from-[#0b1f3a] via-[#0f294a] to-[#13355e]',
+    navActiveBg: 'bg-white text-[#0f294a]',
+    navActiveText: '#0f294a',
+    badgeBg: '#f0fdfa',
+    badgeText: '#0f766e',
+  },
+  {
     id: 'graphite-wellness',
     name: 'Graphite Cool Gray, Olive Taupe, Slate Blue & Dusty Rose',
     description: 'Gentle and inviting Graphite palette (#C1C0C2, #F5E9E7, #837D68, #8A9DB1, #ECC5C6) with warm taupe and blue-gray contrast.',
@@ -202,7 +228,7 @@ export const COOL_SOBER_PALETTES: ThemePalette[] = [
  * Set to a palette ID (e.g., 'light-green-white') to lock in a specific theme,
  * or leave null to let it automatically rotate week-by-week.
  */
-export const MANUAL_THEME_OVERRIDE: string | null = 'graphite-wellness';
+export const MANUAL_THEME_OVERRIDE: string | null = 'edtech-navy';
 
 /**
  * Calculates current ISO 8601 week number (1 - 53).

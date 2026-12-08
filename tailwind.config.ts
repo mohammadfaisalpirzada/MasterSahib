@@ -16,6 +16,8 @@ export default {
         foreground: "var(--foreground)",
       },
       fontFamily: {
+        sans: ["var(--font-inter)", "system-ui", "-apple-system", "sans-serif"],
+        display: ["var(--font-jakarta)", "var(--font-inter)", "system-ui", "sans-serif"],
         urdu: [
           "'Jameel Noori Nastaleeq'",
           "'Noto Nastaliq Urdu'",

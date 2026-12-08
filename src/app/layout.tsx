@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 import AppShell from "./components/AppShell";
 import { Providers } from "./providers";
 import GoogleAnalytics from "./components/GoogleAnalytics";
@@ -9,7 +22,7 @@ import { getCurrentTheme, getThemeCssVariables } from "@/lib/theme";
 export const metadata: Metadata = {
   metadataBase: new URL("https://themastersahib.com"),
   title: {
-    default: "The Master Sahib | Educational Resources, Softwares & Teacher Tools",
+    default: "The Master Sahib | Smart Learning — Educational Resources & Teacher Tools",
     template: "%s | The Master Sahib",
   },
   description:
@@ -106,7 +119,7 @@ export default function RootLayout({
     .join(' ');
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${plusJakarta.variable}`} suppressHydrationWarning>
       <head>
         <style
           id="ms-centralized-theme"
@@ -140,7 +153,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen text-slate-900 transition-colors duration-300">
+      <body className="min-h-screen font-sans text-slate-900 antialiased dark:text-slate-100 transition-colors duration-300">
         <GoogleAnalytics gaId={gaId} />
         {adsenseId && <GoogleAdsense publisherId={adsenseId} />}
         <Providers>
