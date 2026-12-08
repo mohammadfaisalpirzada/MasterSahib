@@ -68,6 +68,13 @@ const CLASS_X_UNIT_1_VIDEO: ChapterVideo = {
   duration: '7:19',
 };
 
+const CLASS_X_UNIT_2_VIDEO: ChapterVideo = {
+  youtubeId: 'iE-PWmIQTlE',
+  url: 'https://youtu.be/iE-PWmIQTlE',
+  title: 'Class 10 English Unit 2: Dignity of Work',
+  duration: '7:59',
+};
+
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-1-notes': UNIT_1_VIDEO,
   'class-ix-english-class-ix-english-unit-1-solved-textbook-exercises': UNIT_1_VIDEO,
@@ -87,6 +94,8 @@ export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = {
   'class-ix-english-class-ix-english-unit-8-solved-textbook-exercises': UNIT_8_VIDEO,
   'class-x-english-class-x-english-unit-1-notes': CLASS_X_UNIT_1_VIDEO,
   'class-x-english-class-x-english-unit-1-solved-textbook-exercises': CLASS_X_UNIT_1_VIDEO,
+  'class-x-english-class-x-english-unit-2-notes': CLASS_X_UNIT_2_VIDEO,
+  'class-x-english-class-x-english-unit-2-solved-textbook-exercises': CLASS_X_UNIT_2_VIDEO,
 };
 
 export function getChapterVideo(chapterId: string | undefined): ChapterVideo | null {
