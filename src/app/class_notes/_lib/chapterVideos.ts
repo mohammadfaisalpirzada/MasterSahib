@@ -193,6 +193,19 @@ const CLASS_X_UNIT_6_VIDEO: ChapterVideo = {
   exercisesChapterId: 'class-x-english-class-x-english-unit-6-solved-textbook-exercises',
 };
 
+const CLASS_X_UNIT_7_VIDEO: ChapterVideo = {
+  slug: 'class-10-english-unit-7',
+  youtubeId: 'tUZ4V-glsAk',
+  url: 'https://youtu.be/tUZ4V-glsAk',
+  title: 'Class 10 English Unit 7: Journey to the Gorakh Hills Station',
+  duration: '7:14',
+  classId: 'class-x',
+  classLabel: 'Class 10 (Matric Part 2)',
+  subjectId: 'class-x-english',
+  notesChapterId: 'class-x-english-class-x-english-unit-7-notes',
+  exercisesChapterId: 'class-x-english-class-x-english-unit-7-solved-textbook-exercises',
+};
+
 export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   UNIT_1_VIDEO,
   UNIT_2_VIDEO,
@@ -208,6 +221,7 @@ export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   CLASS_X_UNIT_4_VIDEO,
   CLASS_X_UNIT_5_VIDEO,
   CLASS_X_UNIT_6_VIDEO,
+  CLASS_X_UNIT_7_VIDEO,
 ];
 
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = Object.fromEntries(
