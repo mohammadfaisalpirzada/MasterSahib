@@ -717,7 +717,7 @@ export default function WorldOfPlantsExplorer() {
                           className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-1.5 text-sm font-bold text-emerald-950 shadow transition hover:bg-amber-100"
                         >
                           <HiOutlineVolumeUp className="h-4 w-4" aria-hidden="true" />
-                          <span>Listen Again</span>
+                          <span>Listen</span>
                         </button>
                       </div>
                     </div>
