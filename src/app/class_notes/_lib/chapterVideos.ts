@@ -167,6 +167,19 @@ const CLASS_X_UNIT_4_VIDEO: ChapterVideo = {
   exercisesChapterId: 'class-x-english-class-x-english-unit-4-solved-textbook-exercises',
 };
 
+const CLASS_X_UNIT_5_VIDEO: ChapterVideo = {
+  slug: 'class-10-english-unit-5',
+  youtubeId: '_sYWeyn7rNk',
+  url: 'https://youtu.be/_sYWeyn7rNk',
+  title: 'Class 10 English Unit 5: A Bad Dream',
+  duration: '7:29',
+  classId: 'class-x',
+  classLabel: 'Class 10 (Matric Part 2)',
+  subjectId: 'class-x-english',
+  notesChapterId: 'class-x-english-class-x-english-unit-5-notes',
+  exercisesChapterId: 'class-x-english-class-x-english-unit-5-solved-textbook-exercises',
+};
+
 export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   UNIT_1_VIDEO,
   UNIT_2_VIDEO,
@@ -180,6 +193,7 @@ export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   CLASS_X_UNIT_2_VIDEO,
   CLASS_X_UNIT_3_VIDEO,
   CLASS_X_UNIT_4_VIDEO,
+  CLASS_X_UNIT_5_VIDEO,
 ];
 
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = Object.fromEntries(
