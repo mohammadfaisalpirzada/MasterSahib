@@ -548,10 +548,29 @@ export const latestEducationalResourceTitles = sortedEducationalResourceItems
   .slice(0, 2)
   .map((item) => item.title);
 
-export const educationalResourceNavLinks = sortedEducationalResourceItems
-  .filter((item) => item.status === 'Ready' && item.href && item.href !== '#' && item.showInNavbar !== false)
-  .map((item) => ({
-    label: item.title,
-    href: item.href as string,
-    description: item.description,
-  }));
+export const educationalResourceNavLinks = [
+  {
+    label: 'Interactive Learning Hub (Subject-Wise)',
+    href: '/educational-resources/learn',
+    description:
+      'Explore Science, Math, English, Urdu & Computer lessons with word cards, Q&A labs, games, and star quizzes.',
+  },
+  {
+    label: 'Students & Kids Tools',
+    href: '/educational-resources?category=kids',
+    description:
+      'Math practice, English grammar, Urdu reading, fun learning, spelling bee, typing tutor, and 3D shapes.',
+  },
+  {
+    label: 'Teachers Toolkit',
+    href: '/educational-resources?category=teachers',
+    description:
+      'Report card generator, lesson plans, timetable builder, academic calendar, attendance tracker, and worksheets.',
+  },
+  {
+    label: 'Parents & Guides',
+    href: '/educational-resources?category=parents',
+    description:
+      'Helpful home-learning guides and tools for parents supporting students.',
+  },
+];

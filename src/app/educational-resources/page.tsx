@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   HiOutlineAcademicCap,
   HiOutlineArrowLeft,
@@ -63,6 +63,21 @@ export default function EducationalResourcesPage() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState<ViewCategory>('overview');
   const [sortMode, setSortMode] = useState<SortMode>('newest');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncFromUrl = () => {
+      const param = new URLSearchParams(window.location.search).get('category');
+      if (param === 'kids' || param === 'teachers' || param === 'parents' || param === 'all') {
+        setCategory(param);
+      } else {
+        setCategory('overview');
+      }
+    };
+    syncFromUrl();
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, []);
 
   const isSearching = search.trim().length > 0;
   const showOverview = category === 'overview' && !isSearching;
