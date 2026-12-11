@@ -206,6 +206,19 @@ const CLASS_X_UNIT_7_VIDEO: ChapterVideo = {
   exercisesChapterId: 'class-x-english-class-x-english-unit-7-solved-textbook-exercises',
 };
 
+const CLASS_X_UNIT_8_VIDEO: ChapterVideo = {
+  slug: 'class-10-english-unit-8',
+  youtubeId: 'SbCSCtxbZQg',
+  url: 'https://youtu.be/SbCSCtxbZQg',
+  title: 'Class 10 English Unit 8: Safety Measures That Can Save Your Life',
+  duration: '7:54',
+  classId: 'class-x',
+  classLabel: 'Class 10 (Matric Part 2)',
+  subjectId: 'class-x-english',
+  notesChapterId: 'class-x-english-class-x-english-unit-8-notes',
+  exercisesChapterId: 'class-x-english-class-x-english-unit-8-solved-textbook-exercises',
+};
+
 export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   UNIT_1_VIDEO,
   UNIT_2_VIDEO,
@@ -222,6 +235,7 @@ export const ALL_CHAPTER_VIDEOS: ChapterVideo[] = [
   CLASS_X_UNIT_5_VIDEO,
   CLASS_X_UNIT_6_VIDEO,
   CLASS_X_UNIT_7_VIDEO,
+  CLASS_X_UNIT_8_VIDEO,
 ];
 
 export const CHAPTER_VIDEOS: Record<string, ChapterVideo> = Object.fromEntries(
