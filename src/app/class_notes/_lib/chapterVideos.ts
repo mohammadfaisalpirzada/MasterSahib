@@ -13,10 +13,10 @@ export interface ChapterVideo {
 
 const UNIT_1_VIDEO: ChapterVideo = {
   slug: 'class-9-english-unit-1',
-  youtubeId: 'W6Moq8MhVVw',
-  url: 'https://youtu.be/W6Moq8MhVVw',
+  youtubeId: 'J6j-uKupfDY',
+  url: 'https://youtu.be/J6j-uKupfDY',
   title: 'Class 9 English Unit 1: The Last Sermon of the Holy Prophet (PBUH)',
-  duration: '6:21',
+  duration: '7:48',
   classId: 'class-ix',
   classLabel: 'Class 9 (Matric Part 1)',
   subjectId: 'class-ix-english',
