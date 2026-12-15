@@ -26,10 +26,10 @@ const UNIT_1_VIDEO: ChapterVideo = {
 
 const UNIT_2_VIDEO: ChapterVideo = {
   slug: 'class-9-english-unit-2',
-  youtubeId: 'FxS0Bm0Jx3U',
-  url: 'https://youtu.be/FxS0Bm0Jx3U',
+  youtubeId: 'KnJiFq5zSfg',
+  url: 'https://youtu.be/KnJiFq5zSfg',
   title: 'Class 9 English Unit 2: Role Models - Shah Abdul Latif Bhitai',
-  duration: '7:58',
+  duration: '8:54',
   classId: 'class-ix',
   classLabel: 'Class 9 (Matric Part 1)',
   subjectId: 'class-ix-english',
