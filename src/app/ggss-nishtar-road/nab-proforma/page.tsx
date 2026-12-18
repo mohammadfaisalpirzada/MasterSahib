@@ -380,13 +380,16 @@ export default function NabProformaPage() {
               </div>
             )}
 
-            <form onSubmit={handleUnlock} className="mt-6 space-y-4">
+            <form onSubmit={handleUnlock} autoComplete="off" className="mt-6 space-y-4">
               <div>
                 <label
                   htmlFor="staff-select"
-                  className="block text-sm font-bold text-slate-800"
+                  className="flex items-center justify-between gap-2 text-sm font-bold text-slate-800"
                 >
-                  Staff Member Name <span className="font-normal text-slate-500">(اپنا نام منتخب کریں)</span>
+                  <span>Staff Member Name</span>
+                  <span dir="rtl" className="font-normal text-slate-500">
+                    اپنا نام منتخب کریں
+                  </span>
                 </label>
                 <select
                   id="staff-select"
@@ -411,22 +414,36 @@ export default function NabProformaPage() {
               </div>
 
               <div>
-                <label htmlFor="pid-input" className="block text-sm font-bold text-slate-800">
-                  Personal Number / PID Password{' '}
-                  <span className="font-normal text-slate-500">(پرسنل نمبر درج کریں)</span>
+                <label
+                  htmlFor="nab-staff-pid-code"
+                  className="flex items-center justify-between gap-2 text-sm font-bold text-slate-800"
+                >
+                  <span>Personal Number (PID)</span>
+                  <span dir="rtl" className="font-normal text-slate-500">
+                    پرسنل نمبر درج کریں
+                  </span>
                 </label>
                 <div className="relative mt-1.5">
                   <input
-                    id="pid-input"
-                    type={showPid ? 'text' : 'password'}
+                    id="nab-staff-pid-code"
+                    name="nab_staff_pid_code"
+                    type="text"
                     inputMode="numeric"
                     autoComplete="off"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                    spellCheck={false}
+                    style={
+                      showPid
+                        ? undefined
+                        : ({ WebkitTextSecurity: 'disc' } as React.CSSProperties)
+                    }
                     value={pidInput}
                     onChange={(e) => {
                       setPidInput(e.target.value);
                       setUnlockError('');
                     }}
-                    placeholder="Enter 8-digit Personal Number (e.g. 10455151)"
+                    placeholder="Enter your 8-digit Personal Number (PID)"
                     className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 pr-11 text-sm font-medium text-slate-900 shadow-sm focus:border-[#1a3a6b] focus:outline-none focus:ring-2 focus:ring-[#1a3a6b]/20"
                   />
                   <button
@@ -705,9 +722,12 @@ export default function NabProformaPage() {
 
           {adminOpen && (
             <div className="mt-4 border-t border-slate-100 pt-4">
-              <form onSubmit={handleAdminViewStatus} className="flex flex-wrap items-center gap-2">
+              <form onSubmit={handleAdminViewStatus} autoComplete="off" className="flex flex-wrap items-center gap-2">
                 <input
                   type="password"
+                  name="nab_office_admin_key"
+                  autoComplete="new-password"
+                  data-lpignore="true"
                   value={adminPassword}
                   onChange={(e) => setAdminPassword(e.target.value)}
                   placeholder="Enter GGSS Office Admin Password"
