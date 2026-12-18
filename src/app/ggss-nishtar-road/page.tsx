@@ -631,6 +631,7 @@ export default function GgssNishtarRoadLandingPage() {
                   { label: 'Admissions',    href: '#admissions' },
                   { label: 'Faculty',       href: '#faculty' },
                   { label: 'Stipend Portal', href: '/ggss-nishtar-road/stipend' },
+                  { label: 'NAB Enquiry Proforma', href: '/ggss-nishtar-road/nab-proforma' },
                   // { label: 'Staff Portal',  href: '/ggss-nishtar-road/admin' },
                 ].map((l) => (
                   <a key={l.label} href={l.href} style={{ display: 'block', color: '#a8c4e0', fontSize: '12px' }} className="hover:text-white transition">
