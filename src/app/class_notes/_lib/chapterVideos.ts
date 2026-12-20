@@ -52,10 +52,10 @@ const UNIT_3_VIDEO: ChapterVideo = {
 
 const UNIT_4_VIDEO: ChapterVideo = {
   slug: 'class-9-english-unit-4',
-  youtubeId: 'FqmtWpeNy6g',
-  url: 'https://youtu.be/FqmtWpeNy6g',
+  youtubeId: 'sQuxVuzC8E8',
+  url: 'https://youtu.be/sQuxVuzC8E8',
   title: 'Class 9 English Unit 4: Pakistan and National Pride - The Great Visionaries',
-  duration: '9:16',
+  duration: '9:17',
   classId: 'class-ix',
   classLabel: 'Class 9 (Matric Part 1)',
   subjectId: 'class-ix-english',
