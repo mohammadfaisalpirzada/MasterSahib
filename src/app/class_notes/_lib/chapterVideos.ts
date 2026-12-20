@@ -39,10 +39,10 @@ const UNIT_2_VIDEO: ChapterVideo = {
 
 const UNIT_3_VIDEO: ChapterVideo = {
   slug: 'class-9-english-unit-3',
-  youtubeId: 'ogYbMniQh34',
-  url: 'https://youtu.be/ogYbMniQh34',
+  youtubeId: '4peaPEBFwc8',
+  url: 'https://youtu.be/4peaPEBFwc8',
   title: 'Class 9 English Unit 3: Education and Careers - Chasing Dreams',
-  duration: '9:46',
+  duration: '8:36',
   classId: 'class-ix',
   classLabel: 'Class 9 (Matric Part 1)',
   subjectId: 'class-ix-english',
