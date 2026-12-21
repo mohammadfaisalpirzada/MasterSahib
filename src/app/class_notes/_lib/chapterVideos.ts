@@ -91,10 +91,10 @@ const UNIT_6_VIDEO: ChapterVideo = {
 
 const UNIT_7_VIDEO: ChapterVideo = {
   slug: 'class-9-english-unit-7',
-  youtubeId: 'DmLeyaAX0pA',
-  url: 'https://youtu.be/DmLeyaAX0pA',
+  youtubeId: 'nHRpGUi54LU',
+  url: 'https://youtu.be/nHRpGUi54LU',
   title: 'Class 9 English Unit 7: Life Skills - The Secret of Success',
-  duration: '10:29',
+  duration: '9:10',
   classId: 'class-ix',
   classLabel: 'Class 9 (Matric Part 1)',
   subjectId: 'class-ix-english',
